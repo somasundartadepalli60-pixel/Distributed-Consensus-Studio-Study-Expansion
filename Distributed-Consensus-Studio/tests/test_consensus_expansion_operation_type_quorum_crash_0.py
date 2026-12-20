@@ -1,0 +1,12 @@
+﻿import unittest
+from engine import simulate, compare, config, Cluster, workload, POLICIES, Node
+
+
+class ConsensusRegression(unittest.TestCase):
+    def test_operation_type_quorum_crash_0(self):
+        r = simulate({'mode': 'quorum', 'scenario': 'crash', 'steps': 48, 'write_percent': 0})
+        s = r['summary']
+        self.assertEqual(s['writes'], 0)
+        self.assertEqual(s['blocked_writes'], 0)
+        self.assertEqual(s['reads'] + s['blocked_reads'], 48)
+

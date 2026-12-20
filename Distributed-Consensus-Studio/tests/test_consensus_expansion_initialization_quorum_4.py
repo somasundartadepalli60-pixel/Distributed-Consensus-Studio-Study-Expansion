@@ -1,0 +1,15 @@
+﻿import unittest
+from engine import simulate, compare, config, Cluster, workload, POLICIES, Node
+
+
+class ConsensusRegression(unittest.TestCase):
+    def test_initialization_quorum_4(self):
+        cluster = Cluster(config({'mode': 'quorum', 'nodes': 4}))
+        self.assertEqual(len(cluster.nodes), 4)
+        self.assertEqual(cluster.majority, 3)
+        self.assertEqual([n.id for n in cluster.nodes], list(range(4)))
+        self.assertTrue(all(n.up for n in cluster.nodes))
+        self.assertTrue(all(n.group == 0 for n in cluster.nodes))
+        self.assertTrue(all(not n.log and not n.data for n in cluster.nodes))
+        self.assertTrue(all(v == 0 for v in cluster.metrics.values()))
+

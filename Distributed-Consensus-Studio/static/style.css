@@ -1,0 +1,8 @@
+:root{--accent:#0b776f;--sidebar:#102f35;--base:#f0f6f5;--line:#d8e5e2}
+.chip{background:#0a9d8c}.nav.active,.nav:hover{background:#24514f}
+.pill{background:#e1f4ed;color:#0b776f}.primary{background:var(--accent)}
+button.primary:hover{background:#075e56}
+.topology{min-height:200px}.nodegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px;margin-top:14px}
+.nodecard{border:1px solid #c6ded8;border-radius:9px;padding:10px;font-size:12px;line-height:1.6}
+.nodecard.leader{border:2px solid #0a9d8c}.nodecard.offline{background:#f9e6e4;color:#8c4141}
+.nodecard strong{display:block;font-size:14px}.nodecard small{display:block;color:#607189}

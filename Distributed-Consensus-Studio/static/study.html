@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simulation Study Workbench</title>
+    <link rel="stylesheet" href="/study.css">
+    <script defer src="/study.js"></script>
+</head>
+<body>
+<header>
+    <div class="header-brand"><span class="logo">S</span><div><h1>Study workbench</h1><p>Compare policies using reproducible simulation experiments</p></div></div>
+    <a class="back" href="/">Original simulator</a>
+</header>
+<main>
+    <div class="notice" id="status" role="status" aria-live="polite">Loading study workspace…</div>
+    <div class="workspace">
+        <aside>
+            <section class="card">
+                <h2>Study library</h2>
+                <label for="mode">Simulation mode</label>
+                <select id="mode"></select>
+                <button id="example">Load example</button>
+                <hr>
+                <label for="plans">Saved plans</label>
+                <select id="plans" size="5"></select>
+                <div class="buttons"><button id="openPlan">Open</button><button id="deletePlan">Delete</button></div>
+                <hr>
+                <label for="reports">Saved reports</label>
+                <select id="reports" size="5"></select>
+                <div class="buttons"><button id="openReport">Open</button><button id="deleteReport">Delete</button></div>
+            </section>
+        </aside>
+        <article>
+            <section class="card">
+                <h2>Experiment design</h2>
+                <div class="editor-grid">
+                    <label class="stretch">Study title<input id="title" maxlength="100"></label>
+                    <label>Design method<select id="method"><option value="factorial">Full factorial</option><option value="one-at-a-time">One factor at a time</option></select></label>
+                    <label>Random seeds<input id="seeds" placeholder="17, 42, 91"></label>
+                </div>
+                <label>Baseline configuration (JSON)<textarea id="baseline" rows="12" spellcheck="false"></textarea></label>
+                <h3>Parameter factors</h3>
+                <div id="factors"></div>
+                <button id="addFactor">Add factor</button>
+                <h3>Objectives</h3>
+                <div id="objectives"></div>
+                <button id="addObjective">Add objective</button>
+                <div class="buttons controls">
+                    <button id="validate">Preview design</button>
+                    <button id="save">Save new plan</button>
+                    <button id="revise" disabled>Save revision</button>
+                    <button class="primary" id="execute">Run study</button>
+                    <button id="runSaved" disabled>Run saved plan</button>
+                </div>
+                <div class="buttons">
+                    <button id="exportPlan">Export plan</button>
+                    <label class="file-label">Import plan<input type="file" id="importPlan" accept=".json,application/json"></label>
+                </div>
+                <div id="preview"></div>
+            </section>
+            <section class="card" id="report" hidden>
+                <div class="section-head">
+                    <h2>Study results</h2>
+                    <div class="buttons"><button id="exportReport">Export JSON</button><button id="exportCsv">Export CSV</button></div>
+                </div>
+                <div id="metrics" class="metrics"></div>
+                <label>Metric to compare<select id="metric"></select></label>
+                <h3>Variant comparison</h3>
+                <div class="scroll" id="variants"></div>
+                <div id="chart" class="chart"></div>
+                <h3>Factor effects</h3>
+                <div id="effects" class="scroll"></div>
+                <h3>Run details</h3>
+                <div class="buttons"><label>Outcome<select id="filter"><option value="all">All runs</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="error">Input error</option></select></label></div>
+                <div id="runs" class="scroll"></div>
+                <div id="runDetail"></div>
+                <h3>Saved report notes</h3>
+                <div id="notes"></div>
+                <label>New note<textarea id="note" rows="3" maxlength="2000"></textarea></label>
+                <button id="addNote">Save note</button>
+                <h3>Regression assessment</h3>
+                <p class="muted">Apply the objectives currently in the editor to all saved run metrics.</p>
+                <button id="regression">Assess saved runs</button>
+                <div id="regressionResult"></div>
+                <h3>Compare saved studies</h3>
+                <label>Other report<select id="compareTarget"></select></label>
+                <button id="compare">Compare</button>
+                <div id="comparison" class="scroll"></div>
+                <p id="intervalNote" class="muted"></p>
+            </section>
+        </article>
+    </div>
+</main>
+</body>
+</html>

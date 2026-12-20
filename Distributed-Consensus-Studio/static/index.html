@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReplicaLab — Distributed Consensus Studio</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="chip">R</span><span>ReplicaLab<small>Distributed Consensus Studio</small></span></a>
+  <nav aria-label="Experiments">
+    <button class="nav active" data-mode="replication">Leader replication</button>
+    <button class="nav" data-mode="quorum">Quorum consistency</button>
+    <button class="nav" data-mode="consensus">Consensus rounds</button>
+    <button class="nav" data-mode="history">Saved experiments</button>
+  <a href="/study">Study workbench</a></nav>
+  <div class="sidebar-end"><span class="dot"></span> Local simulation engine<br><small>Python · SQLite · Offline</small></div>
+</aside>
+<main>
+  <header><div><p class="eyebrow">DISTRIBUTED SYSTEMS LAB</p><h1 id="heading">Leader replication</h1><p id="description">Observe write acknowledgements, failover and replica lag.</p></div><span class="pill">Simulation only</span></header>
+  <div id="status" role="status" aria-live="polite">Ready to run.</div>
+  <section id="workspace">
+    <div class="layout">
+      <section class="panel controls"><h2>Cluster configuration</h2>
+        <form id="config"><div id="fields"></div><div class="actions"><button class="primary" type="submit">Run experiment</button><button type="button" id="compare">Compare policies</button><button type="button" id="preset">Load failure example</button></div></form>
+      </section>
+      <section class="results">
+        <div id="metrics" class="metrics"></div>
+        <section class="panel visualization">
+          <div class="panelhead"><div><h2>Cluster topology</h2><p id="stepAction">Run an experiment to view the replicas.</p></div><span id="stepLabel" class="pill">No run</span></div>
+          <canvas id="topology" width="900" height="270" role="img" aria-label="Replica network connectivity and leader visualization"></canvas>
+          <div id="legend" class="legend">Green: leader · Blue: online · Red: offline · Lines: connected network</div>
+          <div class="transport"><button id="prev" disabled aria-label="Previous step">←</button><button id="play" disabled>Play</button><button id="next" disabled aria-label="Next step">→</button><input id="step" aria-label="Simulation step" type="range" min="1" max="1" value="1" disabled></div>
+          <div id="details" class="detail"></div>
+          <div id="nodes" class="nodegrid"></div>
+        </section>
+        <section class="panel"><h2>Operation outcomes over time</h2><canvas id="chart" width="900" height="230" role="img" aria-label="Cumulative successful and blocked operations"></canvas></section>
+        <section class="panel" id="comparison" hidden><h2>Policy comparison</h2><div class="tablewrap"><table id="compareTable"></table></div></section>
+        <section class="panel"><div class="panelhead"><h2>Event trace</h2><div class="export"><button id="json" disabled>JSON</button><button id="csv" disabled>CSV</button></div></div><div class="tablewrap"><table id="events"></table></div></section>
+      </section>
+    </div>
+  </section>
+  <section id="history" class="panel" hidden><div class="panelhead"><h2>Saved experiments</h2><button id="refresh">Refresh</button></div><div id="historyList"></div></section>
+</main>
+</body>
+</html>
